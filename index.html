@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sridhar Dornadula - CFD Engineer & Automation Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-tab.active {
+            background: rgba(255,255,255,0.15);
+            border-bottom-color: var(--accent);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .project-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+            transform: translateX(5px);
+        }
+
+        .project-card h3 {
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-size: 1.4em;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .objective-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            margin: 20px 0;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>SRIDHAR DORNADULA</h1>
+                <p class="subtitle">CFD Engineer | Automation Developer | Python + ANSA + Hypermesh</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>sridhardornadula.2000@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+91 7780338182</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Nellore, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('overview')">Overview</div>
+            <div class="nav-tab" onclick="showSection('skills')">Skills</div>
+            <div class="nav-tab" onclick="showSection('projects')">Projects</div>
+            <div class="nav-tab" onclick="showSection('experience')">Experience</div>
+            <div class="nav-tab" onclick="showSection('education')">Education</div>
+            <div class="nav-tab" onclick="showSection('personal')">Personal</div>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <h2>Career Overview</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">2.5</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Major Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">70%</div>
+                        <div class="stat-label">Max Time Savings</div>
+                    </div>
+                </div>
+
+                <div class="objective-box">
+                    CAE/CFD Engineer with 2.5 years of hands-on experience in ANSA, Hypermesh, Python automation, TCL/TK scripting, and workflow optimization. Skilled in automating pre-processing activities, improving modeling efficiency, and developing engineering productivity tools. Seeking a role where I can apply CAE/CFD and automation expertise to deliver high-quality, time-saving engineering solutions.
+                </div>
+
+                <h3 style="color: var(--primary); margin-top: 30px;">Key Achievements</h3>
+                <div class="achievement">
+                    <strong>🏆 45% Reduction</strong> in manual effort through Coldplate Automation - Received formal recognition certificate
+                </div>
+                <div class="achievement">
+                    <strong>🏆 60% Time Savings</strong> achieved in Batch Mesh Automation for large assemblies
+                </div>
+                <div class="achievement">
+                    <strong>🏆 70% Effort Reduction</strong> in TC Points Automation with improved accuracy
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div id="skills" class="section">
+                <h2>Technical Skills</h2>
+                
+                <div class="skill-grid">
+                    <div class="skill-card">
+                        <h3>🔧 ANSA</h3>
+                        <p>Geometry clean-up, meshing, model assembly, deck preparation, and CFD pre-processing for automotive and structural analysis</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>🐍 Python Programming</h3>
+                        <p>Automating CAE/CFD workflows, developing custom scripts for team enablement, and creating utilities for pre-processing operations</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>⚙️ Hypermesh</h3>
+                        <p>Meshing operations, model setup, and scripting for FE model generation and modification</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>📜 TCL/TK Scripting</h3>
+                        <p>Automation of repetitive tasks within Hypermesh to enhance modeling efficiency</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>🤖 AI & AI Agents</h3>
+                        <p>Developing AI-based solutions, automating engineering workflows, and implementing AI agents for task automation</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>💾 Database & Tools</h3>
+                        <p>Microsoft SQL Server, MS Office Suite (Word, Excel, PowerPoint)</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div id="projects" class="section">
+                <h2>Featured Projects</h2>
+
+                <div class="project-card">
+                    <h3>1. Coldplate Automation</h3>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ANSA</span>
+                        <span class="tag">CFD</span>
+                    </div>
+                    <p>Developed a Python-based automation script for Coldplate CFD model preparation in ANSA, achieving approximately 45% reduction in overall manual effort.</p>
+                    <ul>
+                        <li>Streamlined and automated geometry clean-up, meshing, property assignment, and solver deck preparation</li>
+                        <li>Received formal recognition certificate for measurable time savings and process optimization</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>2. Batch Mesh Automation</h3>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ANSA</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                    <p>Created a Batch Meshing script to automate meshing of tria and ortho tria elements for fillets and planar regions.</p>
+                    <ul>
+                        <li>Eliminated repetitive manual meshing tasks for large assemblies</li>
+                        <li>Achieved over 60% time savings on meshing operations</li>
+                        <li>Automated mesh generation and quality checks, cutting manual meshing time by half</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>3. TC Points Automation</h3>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ANSA</span>
+                        <span class="tag">CFD Pre-Processing</span>
+                    </div>
+                    <p>Developed a Python automation tool to translate and map Temperature (TC) points to specified coordinate locations within the CFD model.</p>
+                    <ul>
+                        <li>Automated identification, transformation, and validation of TC points</li>
+                        <li>Achieved approximately 65-70% reduction in manual effort</li>
+                        <li>Significantly improved turnaround time and accuracy</li>
+                        <li>Improved consistency and traceability of temperature monitoring points</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>4. Team Tracker Application</h3>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">GUI</span>
+                        <span class="tag">Database</span>
+                    </div>
+                    <p>Developed a work management application package for tracking daily project status of team members.</p>
+                    <ul>
+                        <li><strong>Work Entry Application:</strong> Engineers update status (Fully-occupied, Semi-occupied, Free, Leave), auto-updated to central database</li>
+                        <li><strong>Dashboard Application:</strong> Managers and peers view engineer-wise status and project allocation with interactive buttons</li>
+                        <li>Improved project allocation efficiency and team transparency</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>5. Connection Automation in Hypermesh</h3>
+                    <div class="project-tags">
+                        <span class="tag">TCL/TK</span>
+                        <span class="tag">Hypermesh</span>
+                        <span class="tag">GUI</span>
+                    </div>
+                    <p>Automated connection generation process in Hypermesh using TCL/TK scripting with a custom GUI.</p>
+                    <ul>
+                        <li>Simplified and standardized connection creation</li>
+                        <li>Reduced manual errors and improved modeling speed</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>6. FE Modelling and Meshing for CFD Analysis</h3>
+                    <div class="project-tags">
+                        <span class="tag">ANSA</span>
+                        <span class="tag">CFD</span>
+                        <span class="tag">Battery Systems</span>
+                    </div>
+                    <p>Performed Finite Element (FE) modelling and tetra meshing for components used in Computational Fluid Dynamics (CFD) simulations.</p>
+                    <ul>
+                        <li>Meshed complete Battery Assembly systems including metal and electrical components</li>
+                        <li>Ensured proper mesh quality standards for CFD requirements</li>
+                        <li>Optimized mesh sizes and element distribution to balance simulation accuracy and solver efficiency</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div id="experience" class="section">
+                <h2>Professional Experience</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>CAE/CFD Engineer & Automation Developer</h3>
+                        <p><strong>2.5 Years of Experience</strong></p>
+                        <ul>
+                            <li>Completed hands-on experience and training in CAE/CFD pre-processing tools and scripting</li>
+                            <li>Proficient in ANSA for geometry clean-up, meshing, model assembly, and deck preparation</li>
+                            <li>Gained strong experience in Python programming for automating CAE/CFD workflows</li>
+                            <li>Developed custom tools for pre-processing tasks and created applications for team enabler activities</li>
+                            <li>Worked extensively with Hypermesh, performing meshing operations and model setup</li>
+                            <li>Developed custom scripts using TCL/TK within Hypermesh to automate repetitive tasks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); margin-top: 30px;">Key Activities Performed</h3>
+                <ul>
+                    <li>Performed geometry clean-up, meshing, model assembly, and deck preparation using ANSA (version 24-v)</li>
+                    <li>Executed surface and volume meshing operations in Hypermesh</li>
+                    <li>Automated repetitive pre-processing tasks by developing Python scripts</li>
+                    <li>Created custom automation tools using TCL/TK scripting for batch processing</li>
+                    <li>Integrated AI-based techniques and AI agents into CAE/CFD workflows</li>
+                    <li>Conducted model validations, quality checks, and troubleshooting</li>
+                    <li>Collaborated with cross-functional teams for workflow optimizations</li>
+                    <li>Prepared and maintained technical documentation and reports</li>
+                </ul>
+            </div>
+
+            <!-- Education Section -->
+            <div id="education" class="section">
+                <h2>Education</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>B.Tech in Mechanical Engineering</h3>
+                        <p><strong>Sree Venkateswara College of Engineering, Nellore</strong></p>
+                        <p>2018 - 2022</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Intermediate (MPC)</h3>
+                        <p><strong>Sri Chaitanya Junior College, Nellore</strong></p>
+                        <p>2016 - 2018</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>SSC</h3>
+                        <p><strong>K.B.R EM High School, B.V. Nagar, Nellore</strong></p>
+                        <p>2015 - 2016</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Section -->
+            <div id="personal" class="section">
+                <h2>Personal Information</h2>
+
+                <div class="personal-info">
+                    <div class="info-item">
+                        <span class="info-label">Name:</span>
+                        <span>Sridhar Dornadula</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Father's Name:</span>
+                        <span>Dornadula Venkateswarlu</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date of Birth:</span>
+                        <span>01 March 2000</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender:</span>
+                        <span>Male</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Nationality:</span>
+                        <span>Indian</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Marital Status:</span>
+                        <span>Single</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Languages:</span>
+                        <span>English, Telugu</span>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); margin-top: 30px;">Personal Skills</h3>
+                <div class="skill-grid">
+                    <div class="skill-card">
+                        <h3>💡 Problem Solving</h3>
+                        <p>Strong problem-solving ability with keen focus on automation and workflow optimization</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🎯 Quick Learner</h3>
+                        <p>High adaptability to new tools, technologies, and project environments</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>👥 Team Player</h3>
+                        <p>Effective team collaboration, coordination, and leadership skills</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>⏱️ Time Management</h3>
+                        <p>Proficient in task prioritization and handling tight deadlines</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>📝 Communication</h3>
+                        <p>Strong documentation, reporting, and technical presentation skills</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🚀 Self-Motivated</h3>
+                        <p>Highly proactive in taking initiative and responsibilities</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); margin-top: 30px;">Hobbies & Interests</h3>
+                <ul>
+                    <li>Learning new technologies</li>
+                    <li>Browsing internet</li>
+                    <li>Listening to music</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animate progress bars when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.getAttribute('style').match(/width:\s*(\d+%)/)[1];
+                }
+            });
+        });
+
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            observer.observe(bar);
+        });
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
